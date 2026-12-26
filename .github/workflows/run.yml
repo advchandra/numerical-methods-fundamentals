@@ -1,0 +1,52 @@
+# Runs the CPU codes after every push and keeps the figures they save.
+# The CUDA codes and the MPI code are not run here: GitHub's machines have no GPU.
+
+name: run the CPU codes
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: install NumPy, SciPy, Matplotlib, Numba
+        run: pip install numpy scipy matplotlib numba
+      - name: Newton_Raphson.py
+        run: python Newton_Raphson.py
+      - name: secant_method.py
+        run: python secant_method.py
+      - name: fixed_point_iteration.py
+        run: python fixed_point_iteration.py
+      - name: bisection_matrix.py
+        run: python bisection_matrix.py
+      - name: nonlinear_ode.py
+        run: python nonlinear_ode.py
+      - name: transient_1D_diffusion_validated.py
+        run: python transient_1D_diffusion_validated.py
+      - name: steady_2D_diffusion_validated.py
+        run: python steady_2D_diffusion_validated.py
+      - name: convection_diffusion_1D_schemes.py
+        run: python convection_diffusion_1D_schemes.py
+      - name: convection_diffusion_3D.py
+        run: python convection_diffusion_3D.py
+      - name: Thomas_algorithm.py
+        run: python Thomas_algorithm.py
+      - name: projection_cds_1D_sor.py
+        run: python projection_cds_1D_sor.py
+      - name: 2D_pressure_projection_new.py
+        run: python 2D_pressure_projection_new.py
+      - name: keep the figures
+        uses: actions/upload-artifact@v4
+        with:
+          name: figures
+          path: |
+            *.png
+            *.jpg
