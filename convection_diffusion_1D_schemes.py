@@ -200,7 +200,8 @@ plt.plot(r_x,T_tvd,'--d',label='van Leer')
 plt.xlabel("Length")
 plt.ylabel("Velocity")
 
-plt.legend(loc=2)
+#plt.legend(loc=2)    # changed 26 Dec 2026: the legend covered the curves
+plt.legend(loc=3,fontsize=16)
 plt.tight_layout()
 plt.savefig('convection_diffusion_1D_schemes.png')
 plt.show()
