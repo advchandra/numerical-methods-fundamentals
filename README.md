@@ -6,7 +6,7 @@ These are short codes for the methods that the flow solvers in `cough-euler-lagr
 - tridiagonal and iterative matrix solvers, on the CPU and the GPU;
 - the projection step that makes a velocity field divergence free.
 
-Most codes check themselves at the end, against an exact solution or a known root. The results below are from runs of the files as they are here.
+Most codes check themselves at the end, against an exact solution or a known root. The results below are from runs of the files as they are here. Three of the comparison plots are shown below, as the codes make them.
 
 | Code | What it solves | Check | Result |
 |---|---|---|---|
@@ -48,6 +48,8 @@ It finds the root (1.2087, −2.7913) to 3e-13. Eliminating x from the two equat
 ### `nonlinear_ode.py`
 The nonlinear equation du/dx + u² = 0 with u(0) = 1, discretised on 40 points. The linear test du/dx = u is solved first with a sparse direct solver. The nonlinear problem is then solved by Richardson iteration. The exact solution is u = 1/(1 + x).
 
+![nonlinear ODE against the exact solution](figures/nonlinear_ode.png)
+
 ## Diffusion and convection–diffusion
 
 ### `transient_1D_diffusion_validated.py`
@@ -55,6 +57,8 @@ A slab at T = 0.1, with both faces raised to T = 1 at t = 0. Finite volume with 
 
 ### `steady_2D_diffusion_validated.py`
 Steady conduction in a 1.0 × 1.5 plate, with T = 2 on one side and T = 1 on the other three. Finite volume on a 20 × 30 grid, solved directly. The temperature along one line is compared with the exact series solution.
+
+![2D conduction against the exact solution](figures/steady_2D_diffusion.png)
 
 ### `diffusion_1D_cuda.py`
 1D diffusion between two fixed values, stepped in time to steady state by a Numba CUDA kernel (one thread per point). The steady profile must be the straight line between the two values.
@@ -71,6 +75,8 @@ Each is compared with the exact exponential profile. At this Peclet number:
 - upwind smears the layer at the outlet (0.051);
 - van Leer is the closest of the three (0.029);
 - the exponential scheme is exact to round-off.
+
+![four convection schemes against the exact profile](figures/convection_diffusion_1D.png)
 
 The code ends with `plt.show()`, so it waits until the plot window is closed.
 
